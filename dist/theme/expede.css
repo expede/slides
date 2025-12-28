@@ -372,11 +372,11 @@
 }
 
 #container {
-  background: #00adef;
-  background: -moz-linear-gradient(-45deg, #00adef 0%, #0076e5 100%);
-  background: -webkit-linear-gradient(-45deg, #00adef 0%, #0076e5 100%);
-  background: linear-gradient(135deg, #00adef 0%, #0076e5 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00adef', endColorstr='#0076e5',GradientType=1 );
+  background: #FFF;
+  background: -moz-linear-gradient(-45deg, rgb(30, 152, 253) 0%, rgb(30, 152, 253) 100%);
+  background: -webkit-linear-gradient(-45deg, white 0%, rgb(30, 152, 253) 100%);
+  background: linear-gradient(135deg, white 0%, rgb(30, 152, 253) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='$baby-blue', endColorstr='#0076e5',GradientType=1 );
   position: relative;
   height: 100%;
   width: 100%;
@@ -396,8 +396,8 @@
 }
 
 #circle-small {
-  -webkit-animation: circle-small-scale 3s ease-in-out infinite alternate;
-  animation: circle-small-scale 3s ease-in-out infinite alternate;
+  -webkit-animation: circle-small-scale 10s ease-in-out infinite alternate;
+  animation: circle-small-scale 10s ease-in-out infinite alternate;
   animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
   animation-delay: 0s;
   position: absolute;
@@ -411,10 +411,10 @@
 }
 
 #circle-medium {
-  -webkit-animation: circle-small-scale 3s ease-in-out infinite alternate;
-  animation: circle-small-scale 3s ease-in-out infinite alternate;
+  -webkit-animation: circle-small-scale 10s ease-in-out infinite alternate;
+  animation: circle-small-scale 10s ease-in-out infinite alternate;
   animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
-  animation-delay: 0.3s;
+  animation-delay: 3s;
   position: absolute;
   top: 50px;
   left: -300px;
@@ -426,8 +426,8 @@
 }
 
 #circle-large {
-  -webkit-animation: circle-small-scale 3s ease-in-out infinite alternate;
-  animation: circle-small-scale 3s ease-in-out infinite alternate;
+  -webkit-animation: circle-small-scale 10s ease-in-out infinite alternate;
+  animation: circle-small-scale 10s ease-in-out infinite alternate;
   animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
   animation-delay: 0.6s;
   position: absolute;
@@ -441,8 +441,8 @@
 }
 
 #circle-xlarge {
-  -webkit-animation: circle-small-scale 3s ease-in-out infinite alternate;
-  animation: circle-small-scale 3s ease-in-out infinite alternate;
+  -webkit-animation: circle-small-scale 10s ease-in-out infinite alternate;
+  animation: circle-small-scale 10s ease-in-out infinite alternate;
   animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
   animation-delay: 0.9s;
   position: absolute;
@@ -456,8 +456,8 @@
 }
 
 #circle-xxlarge {
-  -webkit-animation: circle-small-scale 3s ease-in-out infinite alternate;
-  animation: circle-small-scale 3s ease-in-out infinite alternate;
+  -webkit-animation: circle-small-scale 10s ease-in-out infinite alternate;
+  animation: circle-small-scale 10s ease-in-out infinite alternate;
   animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
   animation-delay: 1.2s;
   position: absolute;
@@ -569,6 +569,42 @@ html, body {
   font-family: "Inter", sans-serif;
 }
 
+.myslides.titlescreen {
+  height: 100%;
+  width: 100%;
+  display: grid;
+  place-items: center; /* both axes */
+  justify-items: center; /* horizontal (left) */
+}
+.myslides.titlescreen h1 {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 4rem;
+  background: linear-gradient(45deg, rgb(233, 56, 171) 0%, rgb(233, 56, 171) 30%, rgb(95, 71, 240) 70%, rgb(95, 71, 240) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center; /* vertical */
+  justify-content: center; /* horizontal */
+  text-align: center;
+}
+.myslides.titlescreen h2 {
+  font-weight: 400;
+  font-size: 1.5rem;
+  font-style: normal;
+  text-transform: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center; /* vertical */
+  justify-content: center; /* horizontal */
+  text-align: center;
+  top: 4.5rem;
+}
+
 .titled h1 {
   font-weight: 700;
   font-size: 1rem;
@@ -580,7 +616,7 @@ html, body {
   font-weight: 900;
   font-style: italic;
   font-size: 2rem;
-  background: linear-gradient(45deg, rgb(233, 56, 171), rgb(95, 71, 240));
+  background: linear-gradient(45deg, rgb(233, 56, 171) 0%, rgb(233, 56, 171) 25%, rgb(255, 84, 46) 75%, rgb(255, 84, 46) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -589,7 +625,7 @@ html, body {
   font-size: 1rem;
   font-style: normal;
   margin-top: -0.8rem !important;
-  background: linear-gradient(45deg, rgb(233, 56, 171), rgb(95, 71, 240));
+  background: linear-gradient(45deg, rgb(233, 56, 171), rgb(255, 84, 46));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -663,18 +699,6 @@ html, body {
   opacity: 1;
   transform: translateY(0) scale(1);
   transition: opacity 750ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 750ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* Base arrow styling */
-.reveal svg.arrow {
-  overflow: visible;
-}
-
-/* Draw-on effect */
-.reveal svg.arrow.draw path {
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
-  transition: stroke-dashoffset 400ms ease;
 }
 
 /* Start fully "undrawn" */
@@ -756,18 +780,17 @@ html {
   font-size: 42px;
 }
 
-svg.arrow .shaft {
+svg.arrow .arrowshaft {
   stroke-dasharray: var(--len);
   stroke-dashoffset: var(--len);
   animation: arrow-draw 700ms ease forwards;
 }
-
-svg.arrow .head {
-  transform-origin: 170px 40px;
+svg.arrow .arrowhead {
   transform: scale(0.2);
   opacity: 0;
   animation: arrowhead-in 220ms ease forwards;
-  animation-delay: 700ms; /* after shaft */
+  animation-delay: 500ms;
+  color: red;
 }
 
 @keyframes arrow-draw {
@@ -781,6 +804,11 @@ svg.arrow .head {
     opacity: 1;
   }
 }
+.avatar-fig {
+  position: absolute;
+  right: 1rem;
+}
+
 .avatar {
   width: 10rem;
   height: 10rem;
@@ -797,11 +825,6 @@ svg.arrow .head {
   position: relative;
 }
 
-.avatar-fig {
-  position: absolute;
-  right: 1rem;
-}
-
 .avatar img, .avatar-frame {
   object-position: center;
   inset: 0;
@@ -813,11 +836,11 @@ svg.arrow .head {
   margin: 0;
 }
 
-.avatar figcaption {
-  min-height: 200px;
-  min-width: 200px;
-  background: red;
-  left: 0;
+.avatar-fig figcaption {
+  position: absolute;
+  right: 4rem;
+  top: 17rem;
+  text-align: center;
 }
 
 li {
@@ -828,4 +851,66 @@ figcaption {
   margin-top: 0.5rem;
   z-index: 1; /* safety belt */
   position: relative;
+}
+
+/* Set color on the SVG so currentColor works */
+.reveal svg.arrow {
+  color: red;
+}
+
+/* Start "undrawn" */
+.reveal svg.arrow .arrowshaft {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* Keep arrowhead hidden until we trigger it */
+.reveal svg.arrow .arrowhead {
+  transform-origin: center;
+  transform: scale(0.2);
+  opacity: 0;
+}
+
+/* Trigger when the *fragment* becomes current */
+.reveal .fragment.current-fragment svg.arrow .arrowshaft {
+  animation: arrow-draw 700ms ease forwards;
+}
+
+.reveal .fragment.current-fragment svg.arrow .arrowhead {
+  animation: arrowhead-in 220ms ease forwards;
+  animation-delay: 500ms;
+}
+
+@keyframes arrow-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes arrowhead-in {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.reveal .fragment:not(.current-fragment) svg.arrow .arrowshaft {
+  animation: none;
+  stroke-dashoffset: 1;
+}
+
+.reveal .fragment:not(.current-fragment) svg.arrow .arrowhead {
+  animation: none;
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.reveal svg.arrow .arrowshaft {
+  stroke: currentColor;
+}
+
+.fragment.blur {
+  filter: blur(5px);
+}
+
+.fragment.blur.visible {
+  filter: none;
 }

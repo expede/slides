@@ -1,12 +1,12 @@
 <div class="myslide">
   <header class="titled">
-      <h1>Safe in the Keyhive</h1>
+      <h1 data-id="mine">Safe in the Keyhive</h1>
       <h2>Brooklyn Zelenka</h2>
       <h3>(AKA <code>@expede</code>)</h3>
   </header>
   
   <div class="vcenter main">
-      <figure class="avatar-fig fragment" data-fragment-index="1">
+      <figure class="vcenter avatar-fig fragment" data-fragment-index="1">
         <div class="avatar km-in-up">
           <div class="avatar-frame">
             <img src="./assets/headshot.png" alt="Portrait" />
