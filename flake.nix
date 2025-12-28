@@ -30,8 +30,6 @@
               pkgs.typescript-language-server
             ];
           };
-
-          packages.default = dev;
         }
     );
 }

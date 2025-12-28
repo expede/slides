@@ -1,40 +1,101 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-		<title>reveal.js</title>
+        <title>Slides</title>
 
-		<link rel="stylesheet" href="dist/reset.css">
-		<link rel="stylesheet" href="dist/reveal.css">
-		<link rel="stylesheet" href="dist/theme/black.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="plugin/highlight/monokai.css">
-	</head>
-	<body>
+        <link rel="stylesheet" href="dist/reset.css">
+        <link rel="stylesheet" href="dist/reveal.css">
+        <link rel="stylesheet" href="dist/theme/expede.css">
+
+        <!-- Theme used for syntax highlighted code -->
+        <link rel="stylesheet" href="plugin/highlight/monokai.css">
+    </head>
+    <body>
+        <div id="bg">
+            <div id="container" style="z-index: -100; position:absoute;">
+                <div id="container-inside">
+                    <div id="circle-small"></div>
+                    <div id="circle-medium"></div>
+                    <div id="circle-large"></div>
+                    <div id="circle-xlarge"></div>
+                    <div id="circle-xxlarge"></div>
+                </div>
+            </div>
+        </div>
+
 		<div class="reveal">
-			<div class="slides">
-				<section>Slide 1</section>
+            <div class="slides">
+                <section data-markdown="slides/whoami.md" data-separator="^---$"></section>
+                <section data-markdown="slides/intro.md" data-separator="^---$"></section>
+                <section data-markdown="slides/titlescreen.md" data-separator="^---$"></section>
 				<section>Slide 2</section>
+                <section>
+                    <h2>Slide 3</h2>
+                    <p>This is a paragraph on slide 3.</p>
+                </section>
+                </section>
 			</div>
 		</div>
 
-		<script src="dist/reveal.js"></script>
-		<script src="plugin/notes/notes.js"></script>
-		<script src="plugin/markdown/markdown.js"></script>
-		<script src="plugin/highlight/highlight.js"></script>
-		<script>
-			// More info about initialization & config:
-			// - https://revealjs.com/initialization/
-			// - https://revealjs.com/config/
-			Reveal.initialize({
-				hash: true,
+        <style>
+         .fragment.blur {
+             filter: blur(5px);
+         }
+         .fragment.blur.visible {
+             filter: none;
+         }
+        </style>
 
-				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-			});
-		</script>
-	</body>
+        <script src="dist/reveal.js"></script>
+        <script src="plugin/notes/notes.js"></script>
+        <script src="plugin/markdown/markdown.js"></script>
+        <script src="plugin/highlight/highlight.js"></script>
+        <script src="plugin/math/math.js"></script>
+        <script src="plugin/search/search.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.4.1/plugin/mermaid/mermaid.js"></script>
+        <script>
+         // More info about initialization & config:
+         // - https://revealjs.com/initialization/
+         // - https://revealjs.com/config/
+         Reveal.initialize({
+             view: 'scroll',
+             scrollProgress: 'auto',
+
+             width: 1920,
+             height: 1080,
+
+             center: false,
+             margin: 0.01,
+
+             hash: true,
+
+             mermaid: {
+                 // flowchart: {
+                 //   curve: 'linear',
+                 // },
+             },
+             // Learn about plugins: https://revealjs.com/plugins/
+             plugins: [
+                 RevealMarkdown,
+                 RevealHighlight,
+                 RevealNotes,
+                 RevealMath,
+                 RevealSearch,
+                 RevealMermaid,
+             ],
+         });
+         document.querySelectorAll("svg.arrow .shaft").forEach(p => {
+             const len = p.getTotalLength();
+             p.style.setProperty("--len", len);
+         });
+
+        </script>
+    </body>
 </html>
