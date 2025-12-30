@@ -1,0 +1,67 @@
+<div class="myslide" data-state="intro">
+  <header class="titled">
+      <h1>Safe in the Keyhive</h1>
+      <h2>End-to-End Encryption</h2>
+  </header>
+<div id="canvas" class="fragment" data-fragment-index="2"></div>
+
+$$
+\frac{
+  \Gamma \vdash f : \sigma \to \tau
+  \quad
+  \Gamma \vdash x : \sigma
+}{
+  \Gamma \vdash f\,x : \tau
+}
+$$
+
+<p>
+  <span class="fragment" data-fragment-index="1">
+    \( \Gamma \vdash e : \tau \)
+  </span>
+  <span class="fragment" data-fragment-index="2">
+    \( \quad \Rightarrow \quad \Gamma \vdash f\,e : \sigma \)
+  </span>
+</p>
+
+<pre>
+  <code
+      class="language-rust"
+      data-line-numbers="1|2|3-4|6"
+      data-trim
+      data-noescape
+      data-fragment-index="0">
+fn main() {
+    let x = 40;
+    let y = 2;
+    let z = x + y;
+
+    println!("{z}");
+}
+  </code>
+</pre>
+  
+  <p class="fragment" data-fragment-index="1">
+    Entry point
+  </p>
+  <p class="fragment" data-fragment-index="2">
+    Bind inputs
+  </p>
+  <p class="fragment" data-fragment-index="3">
+    Compute result
+  </p>
+  <p class="fragment" data-fragment-index="4">
+    Side effect
+  </p>
+  <ul class="bullets">
+    <li>First point</li>
+    <li class="target">hi</li>
+    <li>Third point</li>
+  </ul>
+</div>
+
+
+<script>
+ const draw = window.SVG().addTo('#canvas').size(400, 200)
+ draw.line(20, 100, 380, 100).stroke({ width: 4, color: '#e11d48' })
+</script>

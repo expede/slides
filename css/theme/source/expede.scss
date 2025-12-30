@@ -37,6 +37,7 @@ $bright-orange: rgb(255, 84, 46);
 
 .reveal .slides {
     margin: 0;
+    padding: 0;
     text-align: left;
 }
 
@@ -68,21 +69,6 @@ $bright-orange: rgb(255, 84, 46);
     margin: 0px auto;
     padding: 0px auto;
 }
-
-// Original
-// #container{
-//     background: #00adef;
-//     background: -moz-linear-gradient(-45deg, #00adef 0%, #0076e5 100%);
-//     background: -webkit-linear-gradient(-45deg, #00adef 0%,#0076e5 100%);
-//     background: linear-gradient(135deg, #00adef 0%,#0076e5 100%);
-//     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00adef', endColorstr='#0076e5',GradientType=1 );
-//     position: relative;
-//     // height: 700px;
-//     height: 100%;
-//     width: 100%;
-//     margin: 0px auto;
-//     padding: 0px auto;
-// }
 
 #container-inside {
     position: relative;
@@ -731,4 +717,64 @@ figcaption {
 }
 .fragment.blur.visible {
     filter: none;
+}
+#svg1 {
+  // transform-box: fill-box;
+  // transform-origin: center;
+    width: 600px;
+    height: auto;
+
+
+  path {
+      stroke: red;
+      fill: none;
+      stroke-width: 0.1px;
+  }
+}
+
+#tspan19, #text19, #text22, #tspan21 {
+    width: 50px;
+    font-size: 4px;
+}
+.reveal svg text.fragment.current-fragment.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scale-in 500ms cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.8); opacity: 0 }
+  to   { transform: scale(1);   opacity: 1 }
+}
+.reveal .progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+.reveal .progress span {
+  background: linear-gradient(
+    90deg,
+    #89b4fa,
+    #cba6f7
+  );
+  border-radius: inherit;
+}
+
+.reveal .progress span {
+  transition: width 300ms ease;
+}
+.reveal .progress span {
+  background: none;
+}
+
+.reveal .progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    currentColor red,
+    transparent 0
+  );
 }

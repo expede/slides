@@ -16,6 +16,6 @@
 </div>
 
 
-<div class="large centered row fragment" data-fragment-index="1">
+<div class="large centered jelly-in fragment" data-fragment-index="1">
   <p class="text-xl">Split text by chars.<br>文字ごとに分割します。</p>
 </div>

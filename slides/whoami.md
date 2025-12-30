@@ -1,4 +1,4 @@
-<div class="myslide">
+<div class="myslide" data-state="whoami">
   <header class="titled">
       <h1 data-id="mine">Safe in the Keyhive</h1>
       <h2>Brooklyn Zelenka</h2>
@@ -19,19 +19,22 @@
       </figure>
       <ul>
           <li 
-              class="fragment km-in-up" 
+              class="fragment jelly-in" 
+              data-animation-ms=500
               data-fragment-index="3">
-          Senior researcher at <em>Ink & Switch</em>
+          <span>Senior researcher at <em>Ink & Switch</em></span>
           </li>
           <li 
-              class="fragment km-in-up"
+              class="fragment jelly-in" 
+              data-animation-ms=500
               data-fragment-index="4">
-              Editor of the UCAN spec
+              <span>Editor of the UCAN spec</span>
           </li>
           <li 
-              class="fragment km-in-up"
+              class="fragment jelly-in" 
+              data-animation-ms=500
               data-fragment-index="5">
-              Misspent youth working on Ethereum
+              <span>Misspent youth working on Ethereum</span>
           </li>
       </ul>
   </div>

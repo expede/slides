@@ -32,19 +32,21 @@
 
 		<div class="reveal">
             <div class="slides">
+                <section data-auto-animate data-markdown="slides/intro.html"></section>
+                <section data-auto-animate data-markdown="slides/foo.md"></section>
                 <section data-auto-animate data-markdown="slides/animejs.md"></section>
                 <section data-auto-animate data-markdown="slides/titlescreen.md"></section>
                 <section data-auto-animate data-markdown="slides/whoami.md"></section>
-                <section data-auto-animate data-markdown="slides/intro.md"></section>
                 <section data-auto-animate data-markdown="slides/drawing.md"></section>
 			</div>
 		</div>
 
-        <script src="dist/reveal.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.2/dist/svg.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
+        <script src="plugin/highlight/highlight.js"></script>
+        <script src="dist/reveal.js"></script>
         <script src="plugin/notes/notes.js"></script>
         <script src="plugin/markdown/markdown.js"></script>
-        <script src="plugin/highlight/highlight.js"></script>
         <script src="plugin/math/math.js"></script>
         <script src="plugin/search/search.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.4.1/plugin/mermaid/mermaid.js"></script>
@@ -53,33 +55,25 @@
          // - https://revealjs.com/initialization/
          // - https://revealjs.com/config/
          Reveal.initialize({
-             view: 'scroll',
-             scrollProgress: 'auto',
-
-             width: 1920,
-             height: 1080,
+             width: 1600, height: 900,
 
              center: false,
              margin: 0.01,
 
              hash: true,
+             controls: false,
 
              autoanimate: true,
              backgroundTransition: 'fade',
 
-             mermaid: {
-                 // flowchart: {
-                 //   curve: 'linear',
-                 // },
-             },
              // Learn about plugins: https://revealjs.com/plugins/
              plugins: [
                  RevealMarkdown,
-                 RevealHighlight,
                  RevealNotes,
                  RevealMath,
                  RevealSearch,
                  RevealMermaid,
+                 RevealHighlight,
              ],
          });
 
@@ -103,26 +97,30 @@
 
              Reveal.on("fragmentshown", (event) => {
                  const frag = event.fragment;
+                 console.log("fragment shown", frag);
 
                  animBracket(frag, (s) => {
                      // Stop any leftovers targeting this fragment subtree
                      anime.utils?.remove?.(frag.querySelectorAll("*"));
                      anime.remove?.(frag.querySelectorAll("*"));
+                     console.log("animating fragment", frag);
 
-                     if (frag.classList.contains("row")) {
+                     if (frag.classList.contains("jelly-in")) {
                          // Split ONCE per fragment (scoped!)
                          if (!s.split) {
-                             s.split = anime.splitText(frag.querySelectorAll("p"), {
+                             s.split = anime.splitText(frag.querySelectorAll("*"), {
                                  chars: { wrap: "clip" },
                              });
                          }
 
+                         console.log(frag);
+
                          // Build animation ONCE; we'll restart on every show
                          s.anim = anime.animate(s.split.chars, {
                              y: [{ to: ["100%", "0%"] }],
-                             duration: 750,
+                             duration: (frag.dataset?.animationMs || 750),
                              ease: "out(3)",
-                             delay: anime.stagger(50),
+                             delay: anime.stagger(25),
                              loop: false,
                              autoplay: false,
                          });
@@ -130,6 +128,7 @@
                          // Scope to THIS fragment, not the whole doc
                          const lines = frag.querySelectorAll(".line");
 
+                         console.log("lines", lines);
                          s.anim = anime.animate(anime.svg.createDrawable(lines), {
                              draw: ["0 0", "0 1"],
                              ease: "inOutQuad",
@@ -158,6 +157,27 @@
 
                  stateFor.delete(frag);
              });
+
+             window.SVG = SVG;
+             const draw = SVG().addTo('#canvas').size(400, 200)
+             draw.line(20, 100, 380, 100).stroke({ width: 4, color: '#e11d48'}).addClass('line');
+
+             const text = draw.text('Hello, SVG!')
+                              .move(20, 40)
+                              .font({
+                                  family: 'Inter, system-ui, sans-serif',
+                                  size: 32,
+                                  weight: 600,
+                              })
+
+             const pin = draw.text('📍')
+                             .move(200, 60)
+                             .font({ size: 36 })
+                             .addClass('pop')
+                             .addClass('fragment')
+
+             const arrow = draw.line(200, 90, 200, 140)
+                               .stroke({ width: 4 })
          });
         </script>
     </body>
