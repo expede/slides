@@ -8,7 +8,7 @@
 
 @use "sass:math";
 @use 'layout';
-@use 'font-faces';
+// @use 'font-faces';
 
 /*********************************************
  * GLOBAL STYLES
@@ -2186,5 +2186,5 @@ $notesWidthPercent: 25%;
  * PRINT STYLES
  *********************************************/
 
-@use 'print/pdf.scss';
-@use 'print/paper.scss';
+@import 'print/pdf.scss';
+@import 'print/paper.scss';
