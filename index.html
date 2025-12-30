@@ -1,40 +1,184 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-		<title>reveal.js</title>
+        <title>Slides</title>
 
-		<link rel="stylesheet" href="dist/reset.css">
-		<link rel="stylesheet" href="dist/reveal.css">
-		<link rel="stylesheet" href="dist/theme/black.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="plugin/highlight/monokai.css">
-	</head>
-	<body>
+        <link rel="stylesheet" href="dist/reset.css">
+        <link rel="stylesheet" href="dist/reveal.css">
+        <link rel="stylesheet" href="dist/theme/expede.css">
+
+        <!-- Theme used for syntax highlighted code -->
+        <link rel="stylesheet" href="plugin/highlight/monokai.css">
+    </head>
+    <body>
+        <div id="bg">
+            <div id="container" style="z-index: -100; position:absoute;">
+                <div id="container-inside">
+                    <div id="circle-small"></div>
+                    <div id="circle-medium"></div>
+                    <div id="circle-large"></div>
+                    <div id="circle-xlarge"></div>
+                    <div id="circle-xxlarge"></div>
+                </div>
+            </div>
+        </div>
+
 		<div class="reveal">
-			<div class="slides">
-				<section>Slide 1</section>
-				<section>Slide 2</section>
+            <div class="slides">
+                <section data-auto-animate data-markdown="slides/intro.html"></section>
+                <section data-auto-animate data-markdown="slides/foo.md"></section>
+                <section data-auto-animate data-markdown="slides/animejs.md"></section>
+                <section data-auto-animate data-markdown="slides/titlescreen.md"></section>
+                <section data-auto-animate data-markdown="slides/whoami.md"></section>
+                <section data-auto-animate data-markdown="slides/drawing.md"></section>
 			</div>
 		</div>
 
-		<script src="dist/reveal.js"></script>
-		<script src="plugin/notes/notes.js"></script>
-		<script src="plugin/markdown/markdown.js"></script>
-		<script src="plugin/highlight/highlight.js"></script>
-		<script>
-			// More info about initialization & config:
-			// - https://revealjs.com/initialization/
-			// - https://revealjs.com/config/
-			Reveal.initialize({
-				hash: true,
+        <script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.2/dist/svg.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
+        <script src="plugin/highlight/highlight.js"></script>
+        <script src="dist/reveal.js"></script>
+        <script src="plugin/notes/notes.js"></script>
+        <script src="plugin/markdown/markdown.js"></script>
+        <script src="plugin/math/math.js"></script>
+        <script src="plugin/search/search.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.4.1/plugin/mermaid/mermaid.js"></script>
+        <script>
+         // More info about initialization & config:
+         // - https://revealjs.com/initialization/
+         // - https://revealjs.com/config/
+         Reveal.initialize({
+             width: 1600, height: 900,
 
-				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-			});
-		</script>
-	</body>
+             center: false,
+             margin: 0.01,
+
+             hash: true,
+             controls: false,
+
+             autoanimate: true,
+             backgroundTransition: 'fade',
+
+             // Learn about plugins: https://revealjs.com/plugins/
+             plugins: [
+                 RevealMarkdown,
+                 RevealNotes,
+                 RevealMath,
+                 RevealSearch,
+                 RevealMermaid,
+                 RevealHighlight,
+             ],
+         });
+
+         Reveal.on("ready", () => {
+             // frag -> { split: TextSplitter|null, anim: Animation|null }
+             const stateFor = new WeakMap();
+
+             const animBracket = (frag, build) => {
+                 let s = stateFor.get(frag);
+                 if (!s) {
+                     s = { split: null, anim: null };
+                     stateFor.set(frag, s);
+                 }
+
+                 // Ensure we have an animation instance
+                 if (!s.anim) build(s);
+
+                 // Replay from the start every time
+                 if (s.anim) s.anim.restart();
+             };
+
+             Reveal.on("fragmentshown", (event) => {
+                 const frag = event.fragment;
+                 console.log("fragment shown", frag);
+
+                 animBracket(frag, (s) => {
+                     // Stop any leftovers targeting this fragment subtree
+                     anime.utils?.remove?.(frag.querySelectorAll("*"));
+                     anime.remove?.(frag.querySelectorAll("*"));
+                     console.log("animating fragment", frag);
+
+                     if (frag.classList.contains("jelly-in")) {
+                         // Split ONCE per fragment (scoped!)
+                         if (!s.split) {
+                             s.split = anime.splitText(frag.querySelectorAll("*"), {
+                                 chars: { wrap: "clip" },
+                             });
+                         }
+
+                         console.log(frag);
+
+                         // Build animation ONCE; we'll restart on every show
+                         s.anim = anime.animate(s.split.chars, {
+                             y: [{ to: ["100%", "0%"] }],
+                             duration: (frag.dataset?.animationMs || 750),
+                             ease: "out(3)",
+                             delay: anime.stagger(25),
+                             loop: false,
+                             autoplay: false,
+                         });
+                     } else {
+                         // Scope to THIS fragment, not the whole doc
+                         const lines = frag.querySelectorAll(".line");
+
+                         console.log("lines", lines);
+                         s.anim = anime.animate(anime.svg.createDrawable(lines), {
+                             draw: ["0 0", "0 1"],
+                             ease: "inOutQuad",
+                             duration: 2000,
+                             delay: anime.stagger(100),
+                             loop: false,
+                             autoplay: false,
+                         });
+                     }
+                 });
+             });
+
+             Reveal.on("fragmenthidden", (event) => {
+                 const frag = event.fragment;
+                 const s = stateFor.get(frag);
+                 if (!s) return;
+
+                 // Stop animations affecting this fragment’s elements
+                 anime.utils?.remove?.(frag.querySelectorAll("*"));
+                 anime.remove?.(frag.querySelectorAll("*"));
+
+                 // Undo splitText DOM wrapping so it doesn't accumulate
+                 s.split?.revert?.();
+                 s.split = null;
+                 s.anim = null;
+
+                 stateFor.delete(frag);
+             });
+
+             window.SVG = SVG;
+             const draw = SVG().addTo('#canvas').size(400, 200)
+             draw.line(20, 100, 380, 100).stroke({ width: 4, color: '#e11d48'}).addClass('line');
+
+             const text = draw.text('Hello, SVG!')
+                              .move(20, 40)
+                              .font({
+                                  family: 'Inter, system-ui, sans-serif',
+                                  size: 32,
+                                  weight: 600,
+                              })
+
+             const pin = draw.text('📍')
+                             .move(200, 60)
+                             .font({ size: 36 })
+                             .addClass('pop')
+                             .addClass('fragment')
+
+             const arrow = draw.line(200, 90, 200, 140)
+                               .stroke({ width: 4 })
+         });
+        </script>
+    </body>
 </html>
