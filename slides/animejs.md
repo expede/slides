@@ -1,5 +1,5 @@
 <div class="fragment" data-fragment-index="0">
-  <svg id="animejs" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 304 112">
+  <!--svg id="animejs" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 304 112">
     <g stroke="currentColor" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
       <path class="line" d="M59 90V56.136C58.66 46.48 51.225 39 42 39c-9.389 0-17 7.611-17 17s7.611 17 17 17h8.5v17H42C23.222 90 8 74.778 8 56s15.222-34 34-34c18.61 0 33.433 14.994 34 33.875V90H59z"/>
       <polyline class="line" points="59 22.035 59 90 76 90 76 22 59 22"/>
@@ -12,5 +12,10 @@
       <path class="line" d="M263 73c-9.389 0-17-7.611-17-17s7.611-17 17-17c9.18 0 16.58 7.4 17 17h-17v17h34V55.875C296.433 36.994 281.61 22 263 22c-18.778 0-34 15.222-34 34s15.222 34 34 34V73z"/>
       <path class="line" d="M288.477 73A8.5 8.5 0 1 1 280 82.067v-1.134c.295-4.42 3.967-7.933 8.477-7.933z"/>
     </g>
-  </svg>
+  </svg-->
+</div>
+
+
+<div class="large centered row fragment" data-fragment-index="1">
+  <p class="text-xl">Split text by chars.<br>文字ごとに分割します。</p>
 </div>

@@ -42,9 +42,6 @@
 
         <script src="dist/reveal.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
-        <script>
-         window.anime = anime;
-        </script>
         <script src="plugin/notes/notes.js"></script>
         <script src="plugin/markdown/markdown.js"></script>
         <script src="plugin/highlight/highlight.js"></script>
@@ -56,8 +53,8 @@
          // - https://revealjs.com/initialization/
          // - https://revealjs.com/config/
          Reveal.initialize({
-            view: 'scroll',
-            scrollProgress: 'auto',
+             view: 'scroll',
+             scrollProgress: 'auto',
 
              width: 1920,
              height: 1080,
@@ -86,31 +83,81 @@
              ],
          });
 
-         Reveal.on('ready', () => {
-             document.querySelectorAll("svg.arrow .arrowshaft").forEach(p => {
-                 const len = p.getTotalLength();
-                 p.style.setProperty("--len", len);
-             });
+         Reveal.on("ready", () => {
+             // frag -> { split: TextSplitter|null, anim: Animation|null }
+             const stateFor = new WeakMap();
 
-             // import { animate, svg, stagger } from 'animejs';
+             const animBracket = (frag, build) => {
+                 let s = stateFor.get(frag);
+                 if (!s) {
+                     s = { split: null, anim: null };
+                     stateFor.set(frag, s);
+                 }
 
-             console.info(anime);
+                 // Ensure we have an animation instance
+                 if (!s.anim) build(s);
+
+                 // Replay from the start every time
+                 if (s.anim) s.anim.restart();
+             };
+
              Reveal.on("fragmentshown", (event) => {
                  const frag = event.fragment;
-                 const { animate, svg, stagger } = window.anime;
 
-                 // Is this the fragment that contains your <object>?
-                 if (frag.querySelector?.("#animejs")) {
-                     anime.animate(anime.svg.createDrawable('.line'), {
-                         draw: ['0 0', '0 1'],
-                         ease: 'inOutQuad',
-                         duration: 2000,
-                         delay: anime.stagger(100),
-                         loop: false
-                     });
-                 }
+                 animBracket(frag, (s) => {
+                     // Stop any leftovers targeting this fragment subtree
+                     anime.utils?.remove?.(frag.querySelectorAll("*"));
+                     anime.remove?.(frag.querySelectorAll("*"));
+
+                     if (frag.classList.contains("row")) {
+                         // Split ONCE per fragment (scoped!)
+                         if (!s.split) {
+                             s.split = anime.splitText(frag.querySelectorAll("p"), {
+                                 chars: { wrap: "clip" },
+                             });
+                         }
+
+                         // Build animation ONCE; we'll restart on every show
+                         s.anim = anime.animate(s.split.chars, {
+                             y: [{ to: ["100%", "0%"] }],
+                             duration: 750,
+                             ease: "out(3)",
+                             delay: anime.stagger(50),
+                             loop: false,
+                             autoplay: false,
+                         });
+                     } else {
+                         // Scope to THIS fragment, not the whole doc
+                         const lines = frag.querySelectorAll(".line");
+
+                         s.anim = anime.animate(anime.svg.createDrawable(lines), {
+                             draw: ["0 0", "0 1"],
+                             ease: "inOutQuad",
+                             duration: 2000,
+                             delay: anime.stagger(100),
+                             loop: false,
+                             autoplay: false,
+                         });
+                     }
+                 });
              });
 
+             Reveal.on("fragmenthidden", (event) => {
+                 const frag = event.fragment;
+                 const s = stateFor.get(frag);
+                 if (!s) return;
+
+                 // Stop animations affecting this fragment’s elements
+                 anime.utils?.remove?.(frag.querySelectorAll("*"));
+                 anime.remove?.(frag.querySelectorAll("*"));
+
+                 // Undo splitText DOM wrapping so it doesn't accumulate
+                 s.split?.revert?.();
+                 s.split = null;
+                 s.anim = null;
+
+                 stateFor.delete(frag);
+             });
          });
         </script>
     </body>
